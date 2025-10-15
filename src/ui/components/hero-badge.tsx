@@ -1,12 +1,10 @@
 import Link from "next/link";
 
 import { SEO_CONFIG, SYSTEM_CONFIG } from "~/app";
-import { getGithubStars } from "~/lib/queries/github";
 
 import { GitHubIcon } from "./icons/github";
 
 export async function HeroBadge() {
-  const githubStars = await getGithubStars();
 
   return (
     <Link
@@ -27,9 +25,6 @@ export async function HeroBadge() {
           <span>{SEO_CONFIG.fullName}</span>
           <span className="text-muted-foreground">|</span>
           <GitHubIcon className="h-3.5 w-3.5" />
-          {githubStars && (
-            <span>⭐ {githubStars.toLocaleString()} stars on GitHub</span>
-          )}
         </div>
       ) : (
         SEO_CONFIG.fullName
